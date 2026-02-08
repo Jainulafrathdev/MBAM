@@ -1,38 +1,572 @@
+/* MBAM React Application Styles */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap');
+
+/* === RESET & BASE === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #1B5E20;
+  --primary-light: #2E7D32;
+  --primary-dark: #0D3B0F;
+  --gold: #C9A736;
+  --gold-light: #E0C060;
+  --gold-dark: #A88B2A;
+  --white: #FFFFFF;
+  --cream: #FAF8F5;
+  --light: #F4F6F8;
+  --gray-100: #F5F5F5;
+  --gray-200: #EEEEEE;
+  --gray-300: #E0E0E0;
+  --gray-500: #9E9E9E;
+  --gray-700: #616161;
+  --dark: #263238;
+  --black: #1A1A1A;
+  --shadow-sm: rgba(0, 0, 0, 0.08);
+  --shadow-md: rgba(0, 0, 0, 0.12);
+  --shadow-lg: rgba(0, 0, 0, 0.16);
+  --font-primary: 'Montserrat', -apple-system, sans-serif;
+  --font-arabic: 'Amiri', 'Times New Roman', serif;
+  --container: 1280px;
+  --padding: 2.5rem;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--dark);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
 .App {
+  min-height: 100vh;
+}
+
+/* === HEADER === */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--gray-200);
+  box-shadow: 0 4px 24px var(--shadow-sm);
+  padding: 1.25rem var(--padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  transition: var(--transition);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.MBAM-logo {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+  box-shadow: 0 4px 12px rgba(27, 94, 32, 0.2);
+  transition: var(--transition);
+}
+
+.MBAM-logo:hover {
+  transform: scale(1.05);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gray-500);
+  font-weight: 600;
+  line-height: 1.2;
+  max-width: 200px;
+}
+
+.brand-text h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.main-nav {
+  display: flex;
+  gap: 2.5rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 500;
+  font-size: 0.95rem;
+  position: relative;
+  padding: 0.5rem 0;
+  transition: var(--transition);
+}
+
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.main-nav a:hover {
+  color: var(--primary);
+}
+
+.main-nav a:hover::after {
+  width: 100%;
+}
+
+.donate-btn {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+  color: var(--white);
+  padding: 0.875rem 2.25rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 16px rgba(201, 167, 54, 0.35);
+  transition: var(--transition);
+}
+
+.donate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(201, 167, 54, 0.45);
+}
+
+/* === HERO === */
+.hero {
+  background: linear-gradient(135deg, #0A2F0F 0%, var(--primary-dark) 25%, var(--primary) 60%, var(--primary-light) 100%);
+  color: var(--white);
+  padding: 8rem var(--padding) 6rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-30px) translateX(20px); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  padding: 0.625rem 1.75rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero h2 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1.75rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  letter-spacing: -1px;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  opacity: 0.95;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* === BUTTONS === */
+.btn {
+  display: inline-block;
+  padding: 1.125rem 2.75rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: var(--transition);
+  border: 2px solid transparent;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: var(--white);
+  box-shadow: 0 6px 20px rgba(201, 167, 54, 0.35);
+}
+
+.btn.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(201, 167, 54, 0.45);
+}
+
+.btn.outline {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.btn.outline:hover {
+  background: var(--white);
+  color: var(--primary);
+  transform: translateY(-3px);
+}
+
+.btn.large {
+  padding: 1.375rem 3.5rem;
+  font-size: 1.15rem;
+}
+
+/* === QURAN SECTION === */
+.quran-section {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+  padding: 6rem var(--padding);
+}
+
+.quran-box {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 24px;
+  padding: 4rem 3rem;
+  box-shadow: 0 12px 48px var(--shadow-md);
+  border: 1px solid var(--gray-200);
+  text-align: center;
+  position: relative;
+}
+
+.quran-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary), var(--gold), var(--primary));
+}
+
+.quran-label {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 2.5rem;
+}
+
+.quran-arabic {
+  font-family: var(--font-arabic);
+  font-size: 3rem;
+  line-height: 2.2;
+  color: var(--primary-dark);
+  margin-bottom: 2.5rem;
+  direction: rtl;
+  font-weight: 400;
+  padding: 0 2rem;
+  letter-spacing: 0.5px;
+  word-spacing: 2px;
+}
+
+.quran-tamil {
+  font-size: 1.15rem;
+  line-height: 2;
+  color: var(--gray-700);
+  margin-bottom: 2rem;
+  padding: 1.5rem 2rem;
+  background: var(--gray-100);
+  border-radius: 12px;
+  border-left: 4px solid var(--gold);
+}
+
+.quran-translation {
+  font-size: 1.15rem;
+  color: var(--dark);
+  font-style: italic;
+  margin-bottom: 2.5rem;
+  line-height: 1.9;
+  padding: 0 2rem;
+}
+
+.quran-translation span {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--primary);
+  font-weight: 600;
+  font-style: normal;
+}
+
+.quran-box audio {
+  width: 100%;
+  max-width: 600px;
+  margin-top: 1.5rem;
+  border-radius: 50px;
+  outline: none;
+}
+
+/* === CONTENT SECTIONS === */
+.content-section {
+  padding: 6rem var(--padding);
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.content-section.light {
+  background: var(--light);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-header span {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.section-header h3 {
+  font-size: 2.75rem;
+  color: var(--dark);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -1px;
+}
+
+.section-text {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: var(--gray-700);
+}
+
+/* === CARDS === */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+  margin-top: 4rem;
+}
+
+.cards article {
+  background: var(--white);
+  padding: 3rem 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px var(--shadow-sm);
+  transition: var(--transition);
+  border: 1px solid var(--gray-200);
+  position: relative;
+}
+
+.cards article::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.cards article:hover::before {
+  transform: scaleX(1);
+}
+
+.cards article:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 16px 48px var(--shadow-md);
+}
+
+.cards h4 {
+  font-size: 1.65rem;
+  color: var(--primary);
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+}
+
+.cards p {
+  color: var(--gray-700);
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+/* === DONATE SECTION === */
+.donate-section {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+  color: var(--white);
+  padding: 6rem var(--padding);
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.donate-section h3 {
+  font-size: 2.75rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -1px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.donate-section p {
+  font-size: 1.25rem;
+  margin-bottom: 3rem;
+  opacity: 0.95;
+}
+
+/* === FOOTER === */
+.site-footer {
+  background: var(--dark);
+  color: var(--gray-300);
+  padding: 2.5rem var(--padding);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .site-header {
+    flex-wrap: wrap;
+    padding: 1rem 1.5rem;
+  }
+  
+  .MBAM-logo {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .brand-text h1 {
+    font-size: 1.5rem;
+  }
+  
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+    gap: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--gray-200);
+    padding-top: 1rem;
+  }
+  
+  .hero {
+    padding: 5rem 1.5rem 4rem;
+  }
+  
+  .hero h2 {
+    font-size: 2.25rem;
+  }
+  
+  .quran-arabic {
+    font-size: 2.25rem;
+    line-height: 2.2;
+  }
+  
+  .cards {
+    grid-template-columns: 1fr;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+@media (max-width: 480px) {
+  .hero h2 {
+    font-size: 1.875rem;
+  }
+  
+  .section-header h3 {
+    font-size: 1.625rem;
+  }
 }
 
-.App-link {
-  color: #61dafb;
+
+/* === QURAN AUDIO ENHANCEMENT === */
+.quran-box audio {
+  background: var(--gray-100);
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.08);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.quran-box audio::-webkit-media-controls-panel {
+  background: linear-gradient(
+    135deg,
+    var(--gray-100),
+    var(--white)
+  );
+}
+
+.quran-box audio::-webkit-media-controls-play-button {
+  filter: sepia(1) hue-rotate(40deg) saturate(2);
 }
